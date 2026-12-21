@@ -1,0 +1,55 @@
+name: build-test-publish
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Guard deprecated and forbidden APIs
+        shell: bash
+        run: |
+          forbidden='WithOpenApi|IActionContextAccessor|System\.Linq\.Async|Microsoft\.EntityFrameworkCore|async void|\.Wait\('
+          if grep -R -n -E "$forbidden" src --include='*.cs' --include='*.csproj'; then
+            echo 'Forbidden API or pattern detected.'
+            exit 1
+          fi
+
+      - name: Restore
+        run: dotnet restore eQ.ApiInfrastructure.slnx
+
+      - name: Build
+        run: dotnet build eQ.ApiInfrastructure.slnx -c Release --no-restore
+
+      - name: Test with coverage
+        run: dotnet test eQ.ApiInfrastructure.slnx -c Release --no-build --collect:"XPlat Code Coverage" --results-directory artifacts/TestResults
+
+      - name: Pack
+        run: dotnet pack eQ.ApiInfrastructure.slnx -c Release --no-build -o artifacts/packages
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuget-packages
+          path: artifacts/packages/*.*nupkg
+
+      - name: Publish to NuGet.org
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: dotnet nuget push 'artifacts/packages/*.nupkg' --api-key "${{ secrets.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate

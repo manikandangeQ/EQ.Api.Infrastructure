@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>eQ.ApiInfrastructure.Idempotency</PackageId>
+    <AssemblyName>eQ.ApiInfrastructure.Idempotency</AssemblyName>
+    <RootNamespace>eQ.ApiInfrastructure.Idempotency</RootNamespace>
+    <Description>Distributed-cache-backed idempotency middleware for eQ APIs.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\eQ.ApiInfrastructure.AspNetCore\eQ.ApiInfrastructure.AspNetCore.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>eQ.ApiInfrastructure.AspNetCore</PackageId>
+    <AssemblyName>eQ.ApiInfrastructure.AspNetCore</AssemblyName>
+    <RootNamespace>eQ.ApiInfrastructure.AspNetCore</RootNamespace>
+    <Description>ASP.NET Core integration for eQ API infrastructure.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\eQ.ApiInfrastructure\eQ.ApiInfrastructure.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
+

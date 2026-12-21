@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>eQ.ApiInfrastructure</PackageId>
+    <AssemblyName>eQ.ApiInfrastructure</AssemblyName>
+    <RootNamespace>eQ.ApiInfrastructure</RootNamespace>
+    <Description>Framework-agnostic API response and Result primitives for eQ microservices.</Description>
+  </PropertyGroup>
+</Project>
+

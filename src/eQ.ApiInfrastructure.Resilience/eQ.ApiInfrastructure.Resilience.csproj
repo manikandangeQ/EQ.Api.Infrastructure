@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>eQ.ApiInfrastructure.Resilience</PackageId>
+    <AssemblyName>eQ.ApiInfrastructure.Resilience</AssemblyName>
+    <RootNamespace>eQ.ApiInfrastructure.Resilience</RootNamespace>
+    <Description>Polly v8 HTTP client resilience for eQ services.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\eQ.ApiInfrastructure.AspNetCore\eQ.ApiInfrastructure.AspNetCore.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Polly" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
+

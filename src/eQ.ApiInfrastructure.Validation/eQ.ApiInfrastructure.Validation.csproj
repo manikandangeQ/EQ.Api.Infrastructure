@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>eQ.ApiInfrastructure.Validation</PackageId>
+    <AssemblyName>eQ.ApiInfrastructure.Validation</AssemblyName>
+    <RootNamespace>eQ.ApiInfrastructure.Validation</RootNamespace>
+    <Description>FluentValidation integration for eQ API infrastructure.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\eQ.ApiInfrastructure.AspNetCore\eQ.ApiInfrastructure.AspNetCore.csproj" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+</Project>
+

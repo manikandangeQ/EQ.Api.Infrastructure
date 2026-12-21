@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/eQ.ApiInfrastructure/eQ.ApiInfrastructure.csproj" />
+    <Project Path="src/eQ.ApiInfrastructure.AspNetCore/eQ.ApiInfrastructure.AspNetCore.csproj" />
+    <Project Path="src/eQ.ApiInfrastructure.Validation/eQ.ApiInfrastructure.Validation.csproj" />
+    <Project Path="src/eQ.ApiInfrastructure.Idempotency/eQ.ApiInfrastructure.Idempotency.csproj" />
+    <Project Path="src/eQ.ApiInfrastructure.Resilience/eQ.ApiInfrastructure.Resilience.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/eQ.ApiInfrastructure.TestApi/eQ.ApiInfrastructure.TestApi.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.Tests/eQ.ApiInfrastructure.Tests.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.AspNetCore.Tests/eQ.ApiInfrastructure.AspNetCore.Tests.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.Validation.Tests/eQ.ApiInfrastructure.Validation.Tests.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.Idempotency.Tests/eQ.ApiInfrastructure.Idempotency.Tests.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.Resilience.Tests/eQ.ApiInfrastructure.Resilience.Tests.csproj" />
+    <Project Path="tests/eQ.ApiInfrastructure.IntegrationTests/eQ.ApiInfrastructure.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
+
